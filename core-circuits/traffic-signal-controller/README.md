@@ -37,3 +37,7 @@ This project simulates a traffic signal system using an Arduino-compatible micro
 - Add pedestrian crossing signals.
 - Implement adaptive timing using sensors.
 - Expand to a four-way intersection control system.
+
+## Hardware Prototype
+
+![Two-Way Traffic Signal Circuit](../../assets/portfolio/traffic_control_01.webp)

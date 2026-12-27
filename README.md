@@ -8,6 +8,14 @@ Unified repository of **Arduino, ESP8266 IoT, automotive CAN bus, ultrasonic rob
 
 ---
 
+## Hardware Demo Previews
+
+| Object Entry-Exit & Movement Tracker (Video) | Smart Water Manager v2 (IoT Cloud) | Two-Way Traffic Signal |
+| :---: | :---: | :---: |
+| [![Object Entry-Exit Tracker Demo](assets/portfolio/object_entry_exit_tracker.poster.webp)](https://thippeswammy.github.io/Embedded-Electronics/#demos) | [![Smart Water Manager v2](assets/portfolio/iot_irrigation_01.webp)](https://thippeswammy.github.io/Embedded-Electronics/#demos) | [![Traffic Signal Prototype](assets/portfolio/traffic_control_01.webp)](https://thippeswammy.github.io/Embedded-Electronics/#demos) |
+
+---
+
 ## Project Index
 
 ### 1. IoT & Smart Agriculture

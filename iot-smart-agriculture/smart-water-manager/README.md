@@ -11,3 +11,9 @@ ESP8266 NodeMCU v2 + Arduino IoT Cloud smart agriculture & automated irrigation 
 
 ## Credentials Setup
 Never commit Wi-Fi or Arduino IoT Cloud keys. Fill in the empty placeholders inside `arduino_secrets.h` locally before flashing (`SECRET_SSID`, `SECRET_OPTIONAL_PASS`, `SECRET_DEVICE_KEY`).
+
+## Hardware & Cloud Dashboard
+
+| Control Unit & LCD | Pump & Relay Assembly | Arduino IoT Cloud Telemetry |
+| :---: | :---: | :---: |
+| ![SmartWaterManager Hardware](../../assets/portfolio/iot_irrigation_01.webp) | ![Water Pump Relay](../../assets/portfolio/iot_irrigation_02.webp) | ![Arduino IoT Cloud Dashboard](../../assets/portfolio/iot_water_dashboard.webp) |
