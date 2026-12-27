@@ -1,19 +1,54 @@
-# Arduino — Microcontroller, Mechatronics & IoT Projects
+# Embedded-Electronics
 
-A collection of nine hands-on Arduino and ESP8266 projects spanning automotive CAN communication, computer-vision servo tracking, ultrasonic sensing & object counting, Arduino IoT Cloud water management, traffic control, and peripheral drivers.
+[![Verify Firmware, Python & Hygiene](https://github.com/thippeswammy/Embedded-Electronics/actions/workflows/verify.yml/badge.svg)](https://github.com/thippeswammy/Embedded-Electronics/actions/workflows/verify.yml)
 
-**Project Showcase:** [thippeswammy.github.io/Arduino/](https://thippeswammy.github.io/Arduino/) · [Portfolio Details](https://thippeswammy.github.io/?open=details#repo-arduino)
+Unified repository of **Arduino, ESP8266 IoT, automotive CAN bus, ultrasonic robotics, and vision-guided mechatronics** builds — with zero duplicated firmware, automated `arduino-cli` compilation checks, and clean version tracking.
 
-## Featured Builds
+**Interactive Showcase:** [thippeswammy.github.io/Embedded-Electronics/](https://thippeswammy.github.io/Embedded-Electronics/) · [Portfolio Details](https://thippeswammy.github.io/?open=details#repo-embedded-electronics)
 
-| Project | Folder | Highlights |
-| --- | --- | --- |
-| **Smart Water Manager (IoT)** | [`SmartWaterManager/`](./SmartWaterManager/) | ESP8266 + Arduino IoT Cloud water-level, temperature & humidity monitoring (DHT11, analog water sensor, relay pump, 16x2 I2C LCD) with automatic/manual modes |
-| **Ultrasonic Object Counter** | [`UltrasonicObjectCounter/`](./UltrasonicObjectCounter/) | Dual side-by-side HC-SR04 ultrasonic sensors tracking object entry/exit direction, live occupancy count, and indicator actuation |
-| **Obstacle-Avoidance Car** | [`ObstacleAvoidanceCar/`](./ObstacleAvoidanceCar/) | 4-motor autonomous obstacle-avoiding rover using HC-SR04 ultrasonic ranging and Adafruit Motor Shield |
-| **MCP2515 CAN Bus** | [`CAN_Communication/`](./CAN_Communication/) | 500 kbps automotive CAN messaging over SPI with MCP2515 transceivers |
-| **OpenCV Face-Tracking Gimbal** | [`FaceTrackingSystem/`](./FaceTrackingSystem/) | Python Haar-cascade face tracking driving a 2-axis pan/tilt Arduino servo rig over serial |
-| **Two-Way Traffic Signal** | [`TrafficSignal/`](./TrafficSignal/) | Timed 6-LED two-way intersection controller |
-| **16x2 LCD Dashboard (I2C)** | [`ArduinoLcdWithI2c/`](./ArduinoLcdWithI2c/) | Character LCD telemetry layout documented for I2C backpack wiring |
-| **16x2 LCD Dashboard (Parallel)** | [`ArduinoLcdWithoutI2c/`](./ArduinoLcdWithoutI2c/) | 4-bit parallel `LiquidCrystal` status dashboard |
-| **Servo Control** | [`servo_control/`](./servo_control/) | SG90 hobby servo sweep controller |
+---
+
+## Project Index
+
+### 1. IoT & Smart Agriculture
+| Project | Path | Target Board | Summary |
+| --- | --- | --- | --- |
+| **Smart Water Manager (v1 → v2)** | [`iot-smart-agriculture/smart-water-manager/`](./iot-smart-agriculture/smart-water-manager/) | ESP8266 NodeMCU v2 | Evolved from **v1 (`AgriGuard`)** environmental cloud telemetry to **v2 (`SmartWaterManager` / AgVENTURE)** with 16×2 I2C LCD, active-LOW pump relay, `<= 40%` auto-irrigation, and cloud Auto/Manual sync. |
+
+### 2. Vision-Guided Mechatronics
+Shared Arduino Uno firmware ([`vision-guided-mechatronics/firmware/`](./vision-guided-mechatronics/firmware/)) powers four Python computer-vision controllers via [`shared/python/serial_bridge.py`](./shared/python/serial_bridge.py) (supporting `--port` and `--dry-run`):
+
+| Project | Path | Shared Firmware | Vision Stack |
+| --- | --- | --- | --- |
+| **Fire Tracking Gimbal (YOLOv8)** | [`vision-guided-mechatronics/fire-tracking-yolo/`](./vision-guided-mechatronics/fire-tracking-yolo/) | `PanTiltTracker` (Uno) | YOLOv8 (`FireModel.pt` via GitHub Release `models`) + spatial target lock → `X<cx>Y<cy>` |
+| **Flame Direction Tracker (HSV)** | [`vision-guided-mechatronics/fire-detection-hsv/`](./vision-guided-mechatronics/fire-detection-hsv/) | `DirectionalController` (Uno) | HSV color-space flame contour tracking → 8-way `L/R/U/D/Q/E/Z/X` |
+| **Face Tracking Gimbal & Direction** | [`vision-guided-mechatronics/face-tracking-gimbal/`](./vision-guided-mechatronics/face-tracking-gimbal/) | `PanTiltTracker` / `DirectionalController` | OpenCV Haar cascade (`--mode servo` or `--mode direction`) |
+| **Hand-Gesture LED Controller** | [`vision-guided-mechatronics/hand-gesture-led/`](./vision-guided-mechatronics/hand-gesture-led/) | `FiveLedSerial` (Uno) | MediaPipe hand landmarks (0–5 raised fingers → 5 Arduino LEDs) |
+
+### 3. Robotics & Automotive MCU
+| Project | Path | Target Board | Summary |
+| --- | --- | --- | --- |
+| **Automotive CAN Bus (MCP2515)** | [`robotics-and-automotive/can-bus-mcp2515/`](./robotics-and-automotive/can-bus-mcp2515/) | Arduino Mega 2560 | 500 kbps extended-ID CAN TX/RX over SPI with MCP2515 transceivers |
+| **Obstacle-Avoidance Car** | [`robotics-and-automotive/obstacle-avoidance-car/`](./robotics-and-automotive/obstacle-avoidance-car/) | Arduino Uno | 4-motor autonomous rover (Adafruit Motor Shield + HC-SR04 ranger) |
+| **Bidirectional Ultrasonic Counter** | [`robotics-and-automotive/ultrasonic-object-counter/`](./robotics-and-automotive/ultrasonic-object-counter/) | Arduino Uno | Dual HC-SR04 entry/exit FSM with live occupancy count & automatic lighting |
+
+### 4. Core Circuit Builds
+| Project | Path | Target Board | Summary |
+| --- | --- | --- | --- |
+| **Two-Way Traffic Signal** | [`core-circuits/traffic-signal-controller/`](./core-circuits/traffic-signal-controller/) | ESP8266 NodeMCU | 6-LED opposing intersection phase controller |
+| **16×2 LCD Telemetry Dashboard** | [`core-circuits/lcd-telemetry-dashboard/`](./core-circuits/lcd-telemetry-dashboard/) | Arduino Uno | Both 4-bit parallel (`LiquidCrystal`) and 2-wire I2C (`LiquidCrystal_I2C`) variants |
+| **Servo Sweep Controller** | [`core-circuits/servo-control/`](./core-circuits/servo-control/) | Arduino Uno | SG90 hobby servo position-sweep test bench |
+
+---
+
+## Verification & Maintenance
+
+Every sketch, Python CLI script, manifest entry, and secret template is declared in [`projects.json`](./projects.json) and verified locally and in GitHub Actions (`.github/workflows/verify.yml`):
+
+```bash
+python3 scripts/verify_all.py
+```
+
+* **Zero build files or credentials committed**: `scripts/check_secrets.py` blocks non-empty Wi-Fi/Blynk/API keys, and `.gitignore` excludes build outputs and IDE files.
+* **Model weights**: `FireModel.pt` is hosted under the [`models` GitHub Release](https://github.com/thippeswammy/Embedded-Electronics/releases/tag/models) to keep repository clones lightweight.
+* **History preserved**: Merged from the original `Arduino` and `EceProject` repositories with full git commit history intact.

@@ -1,0 +1,40 @@
+name: Verify Firmware, Python & Hygiene
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install AVR & ESP8266 cores and required libraries
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr esp8266:esp8266
+          arduino-cli lib install \
+            "Servo" \
+            "LiquidCrystal" \
+            "LiquidCrystal I2C" \
+            "DHT sensor library" \
+            "Adafruit Unified Sensor" \
+            "Adafruit Motor Shield library" \
+            "ArduinoIoTCloud" \
+            "Arduino_ConnectionHandler" \
+            "mcp_can"
+
+      - name: Run full verification suite
+        run: python3 scripts/verify_all.py
