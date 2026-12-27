@@ -30,7 +30,7 @@ Shared Arduino Uno firmware ([`vision-guided-mechatronics/firmware/`](./vision-g
 | --- | --- | --- | --- |
 | **Automotive CAN Bus (MCP2515)** | [`robotics-and-automotive/can-bus-mcp2515/`](./robotics-and-automotive/can-bus-mcp2515/) | Arduino Mega 2560 | 500 kbps extended-ID CAN TX/RX over SPI with MCP2515 transceivers |
 | **Obstacle-Avoidance Car** | [`robotics-and-automotive/obstacle-avoidance-car/`](./robotics-and-automotive/obstacle-avoidance-car/) | Arduino Uno | 4-motor autonomous rover (Adafruit Motor Shield + HC-SR04 ranger) |
-| **Bidirectional Ultrasonic Counter** | [`robotics-and-automotive/ultrasonic-object-counter/`](./robotics-and-automotive/ultrasonic-object-counter/) | Arduino Uno | Dual HC-SR04 entry/exit FSM with live occupancy count & automatic lighting |
+| **Object Entry-Exit and Movement Tracker** | [`robotics-and-automotive/object-entry-exit-tracker/`](./robotics-and-automotive/object-entry-exit-tracker/) | Arduino Uno | Dual HC-SR04 ultrasonic entry/exit FSM with live occupancy count & automatic lighting |
 
 ### 4. Core Circuit Builds
 | Project | Path | Target Board | Summary |
