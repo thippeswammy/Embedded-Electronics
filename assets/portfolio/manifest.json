@@ -1,38 +1,47 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "owner": "thippeswammy",
   "repo": "Arduino",
-  "updatedAt": "2026-12-11T18:19:42Z",
+  "updatedAt": "2026-12-27T03:26:25Z",
   "items": [
     {
       "type": "video",
-      "src": "ultrasonic_obstacle_avoidance.mp4",
-      "poster": "ultrasonic_obstacle_avoidance.poster.webp",
-      "title": "Ultrasonic Sensor Obstacle-Avoiding Car Demo",
+      "src": "ultrasonic_object_counter.mp4",
+      "poster": "ultrasonic_object_counter.poster.webp",
+      "title": "Ultrasonic Object Entry-Exit Counter Demo (Dual HC-SR04)",
       "width": 1280,
       "height": 720,
-      "duration": 20.37,
-      "hasAudio": true
+      "duration": 20.33,
+      "hasAudio": false
     },
     {
       "type": "image",
       "src": "ultrasonic_hardware_01.webp",
-      "title": "Ultrasonic Ranging & Microcontroller Wiring",
+      "title": "Ultrasonic Object Counter: Dual HC-SR04 Wiring & LED Indicator",
       "width": 1400,
       "height": 824
     },
     {
       "type": "image",
       "src": "iot_irrigation_01.webp",
-      "title": "IoT Automatic Irrigation & Water Management Hardware",
+      "title": "SmartWaterManager: ESP8266, Sensors & Status Display Prototype",
       "width": 1400,
       "height": 1400
     },
     {
       "type": "image",
       "src": "iot_irrigation_02.webp",
-      "title": "Soil-Moisture Sensing & Relay Pump Assembly",
+      "title": "SmartWaterManager: Water Pump Tubing & Relay Hardware Assembly",
       "width": 1152,
       "height": 2048
+    },
+    {
+      "type": "image",
+      "src": "iot_water_dashboard.webp",
+      "title": "SmartWaterManager: Arduino IoT Cloud Live Telemetry Dashboard",
+      "width": 1208,
+      "height": 902,
+      "fit": "contain"
     },
     {
       "type": "image",
