@@ -1,0 +1,25 @@
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Build outputs & model weights (download FireModel.pt from GitHub Release `models`)
+build/
+*.hex
+*.bin
+*.elf
+*.eep
+*.pt
+*.avi
+
+# Local secret overrides (never commit real Wi-Fi/API credentials)
+*.local.h
+.env
