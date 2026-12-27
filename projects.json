@@ -30,21 +30,36 @@
       "title": "Smart Water Manager (AgVENTURE · v1 → v2)",
       "summary": "Versioned ESP8266 + Arduino IoT Cloud smart irrigation build: evolved from v1 (AgriGuard telemetry prototype) to v2 (SmartWaterManager with 16x2 I2C LCD, active-LOW pump relay, <=40% auto threshold, and cloud Auto/Manual sync).",
       "path": "iot-smart-agriculture/smart-water-manager",
-      "hardware": ["ESP8266 NodeMCU v2", "DHT11", "Water Level Sensor", "Relay Pump", "16x2 I2C LCD"],
+      "hardware": [
+        "ESP8266 NodeMCU v2",
+        "DHT11",
+        "Water Level Sensor",
+        "Relay Pump",
+        "16x2 I2C LCD"
+      ],
       "versions": [
         {
           "version": "v1",
           "name": "AgriGuard (Telemetry Prototype)",
           "sketch": "iot-smart-agriculture/smart-water-manager/firmware/v1_AgriGuard",
           "fqbn": "esp8266:esp8266:nodemcuv2",
-          "libraries": ["ArduinoIoTCloud", "Arduino_ConnectionHandler", "DHT sensor library"]
+          "libraries": [
+            "ArduinoIoTCloud",
+            "Arduino_ConnectionHandler",
+            "DHT sensor library"
+          ]
         },
         {
           "version": "v2",
           "name": "SmartWaterManager / AgVENTURE (Production Controller)",
           "sketch": "iot-smart-agriculture/smart-water-manager/firmware/v2_SmartWaterManager",
           "fqbn": "esp8266:esp8266:nodemcuv2",
-          "libraries": ["ArduinoIoTCloud", "Arduino_ConnectionHandler", "DHT sensor library", "LiquidCrystal I2C"]
+          "libraries": [
+            "ArduinoIoTCloud",
+            "Arduino_ConnectionHandler",
+            "DHT sensor library",
+            "LiquidCrystal I2C"
+          ]
         }
       ],
       "demoStatus": "ready",
@@ -60,16 +75,25 @@
       "title": "Fire Tracking Gimbal (YOLOv8)",
       "summary": "Real-time YOLOv8 flame detection with spatial target locking that streams X/Y coordinates over serial to the shared 2-axis PanTiltTracker servo gimbal and alarm buzzer.",
       "path": "vision-guided-mechatronics/fire-tracking-yolo",
-      "hardware": ["Arduino Uno", "2x Servo Gimbal", "Buzzer", "Camera"],
+      "hardware": [
+        "Arduino Uno",
+        "2x Servo Gimbal",
+        "Buzzer",
+        "Camera"
+      ],
       "sketches": [
         {
           "name": "PanTiltTracker (Shared)",
           "sketch": "vision-guided-mechatronics/firmware/PanTiltTracker",
           "fqbn": "arduino:avr:uno",
-          "libraries": ["Servo"]
+          "libraries": [
+            "Servo"
+          ]
         }
       ],
-      "python": ["vision-guided-mechatronics/fire-tracking-yolo/fire_tracking_yolo.py"],
+      "python": [
+        "vision-guided-mechatronics/fire-tracking-yolo/fire_tracking_yolo.py"
+      ],
       "modelRelease": "https://github.com/thippeswammy/Embedded-Electronics/releases/tag/models",
       "demoStatus": "slot-ready",
       "demoSlotRequest": "Short webcam/hardware clip showing YOLOv8 flame lock driving the pan/tilt servo rig"
@@ -80,7 +104,11 @@
       "title": "Flame Direction Tracker (HSV Color)",
       "summary": "Lightweight HSV color-space flame contour tracker that sends 8-way directional commands (L/R/U/D/Q/E/Z/X) to the shared DirectionalController Arduino Uno sketch.",
       "path": "vision-guided-mechatronics/fire-detection-hsv",
-      "hardware": ["Arduino Uno", "4x Directional LEDs / Motor Drivers", "Camera"],
+      "hardware": [
+        "Arduino Uno",
+        "4x Directional LEDs / Motor Drivers",
+        "Camera"
+      ],
       "sketches": [
         {
           "name": "DirectionalController (Shared)",
@@ -89,7 +117,9 @@
           "libraries": []
         }
       ],
-      "python": ["vision-guided-mechatronics/fire-detection-hsv/fire_detection_hsv.py"],
+      "python": [
+        "vision-guided-mechatronics/fire-detection-hsv/fire_detection_hsv.py"
+      ],
       "demoStatus": "slot-ready",
       "demoSlotRequest": "Short clip or photo of HSV flame contour detection triggering directional LEDs/motors"
     },
@@ -99,13 +129,20 @@
       "title": "Face Tracking Gimbal & Directional Control",
       "summary": "Unified OpenCV Haar-cascade face tracker supporting both 2-axis servo pan/tilt tracking (--mode servo) and 8-way directional control (--mode direction) over serial.",
       "path": "vision-guided-mechatronics/face-tracking-gimbal",
-      "hardware": ["Arduino Uno", "2x Servo Gimbal", "4x Directional LEDs", "Camera"],
+      "hardware": [
+        "Arduino Uno",
+        "2x Servo Gimbal",
+        "4x Directional LEDs",
+        "Camera"
+      ],
       "sketches": [
         {
           "name": "PanTiltTracker (Shared)",
           "sketch": "vision-guided-mechatronics/firmware/PanTiltTracker",
           "fqbn": "arduino:avr:uno",
-          "libraries": ["Servo"]
+          "libraries": [
+            "Servo"
+          ]
         },
         {
           "name": "DirectionalController (Shared)",
@@ -114,7 +151,9 @@
           "libraries": []
         }
       ],
-      "python": ["vision-guided-mechatronics/face-tracking-gimbal/face_tracking.py"],
+      "python": [
+        "vision-guided-mechatronics/face-tracking-gimbal/face_tracking.py"
+      ],
       "demoStatus": "slot-ready",
       "demoSlotRequest": "Short video of the 2-axis servo rig following a face"
     },
@@ -124,7 +163,11 @@
       "title": "Hand-Gesture LED Controller (MediaPipe)",
       "summary": "MediaPipe hand-landmark finger counter (0–5 raised fingers) driving a 5-LED bar graph on Arduino Uno over 9600-baud serial.",
       "path": "vision-guided-mechatronics/hand-gesture-led",
-      "hardware": ["Arduino Uno", "5x LEDs (Pins 9–13)", "Camera"],
+      "hardware": [
+        "Arduino Uno",
+        "5x LEDs (Pins 9–13)",
+        "Camera"
+      ],
       "sketches": [
         {
           "name": "FiveLedSerial",
@@ -133,7 +176,9 @@
           "libraries": []
         }
       ],
-      "python": ["vision-guided-mechatronics/hand-gesture-led/hand_gesture_led.py"],
+      "python": [
+        "vision-guided-mechatronics/hand-gesture-led/hand_gesture_led.py"
+      ],
       "demoStatus": "slot-ready",
       "demoSlotRequest": "Short clip showing 0–5 raised fingers lighting 0–5 Arduino LEDs"
     },
@@ -143,13 +188,19 @@
       "title": "Automotive CAN Bus (MCP2515 @ 500 kbps)",
       "summary": "500 kbps extended-ID automotive CAN frame transmission and filtered receive loopback over SPI using MCP2515 transceivers on Arduino Mega 2560.",
       "path": "robotics-and-automotive/can-bus-mcp2515",
-      "hardware": ["Arduino Mega 2560", "MCP2515 CAN Module", "SPI Bus"],
+      "hardware": [
+        "Arduino Mega 2560",
+        "MCP2515 CAN Module",
+        "SPI Bus"
+      ],
       "sketches": [
         {
           "name": "CanBusMcp2515",
           "sketch": "robotics-and-automotive/can-bus-mcp2515/firmware/CanBusMcp2515",
           "fqbn": "arduino:avr:mega",
-          "libraries": ["mcp_can"]
+          "libraries": [
+            "mcp_can"
+          ]
         }
       ],
       "demoStatus": "slot-ready",
@@ -161,29 +212,40 @@
       "title": "Ultrasonic Obstacle-Avoidance Car",
       "summary": "4-motor autonomous rover driven by an Adafruit Motor Shield and front HC-SR04 ultrasonic ranger with automatic reverse-and-recover obstacle logic.",
       "path": "robotics-and-automotive/obstacle-avoidance-car",
-      "hardware": ["Arduino Uno", "Adafruit Motor Shield", "4x DC Motors", "HC-SR04"],
+      "hardware": [
+        "Arduino Uno",
+        "Adafruit Motor Shield",
+        "4x DC Motors",
+        "HC-SR04"
+      ],
       "sketches": [
         {
           "name": "ObstacleAvoidanceCar",
           "sketch": "robotics-and-automotive/obstacle-avoidance-car/firmware/ObstacleAvoidanceCar",
           "fqbn": "arduino:avr:uno",
-          "libraries": ["Adafruit Motor Shield library"]
+          "libraries": [
+            "Adafruit Motor Shield library"
+          ]
         }
       ],
       "demoStatus": "slot-ready",
       "demoSlotRequest": "Short video or photo of the 4-motor ultrasonic car hardware"
     },
     {
-      "id": "ultrasonic-object-counter",
+      "id": "object-entry-exit-tracker",
       "category": "robotics-and-automotive",
-      "title": "Bidirectional Ultrasonic Object Counter",
+      "title": "Object Entry-Exit and Movement Tracker",
       "summary": "Dual side-by-side HC-SR04 state machine that detects 1->2 entry and 2->1 exit direction, maintains live occupancy count (rejecting aborted crossings), and switches load lighting automatically.",
-      "path": "robotics-and-automotive/ultrasonic-object-counter",
-      "hardware": ["Arduino Uno", "2x HC-SR04 Ultrasonic Sensors", "Indicator LED / Relay"],
+      "path": "robotics-and-automotive/object-entry-exit-tracker",
+      "hardware": [
+        "Arduino Uno",
+        "2x HC-SR04 Ultrasonic Sensors",
+        "Indicator LED / Relay"
+      ],
       "sketches": [
         {
-          "name": "UltrasonicObjectCounter",
-          "sketch": "robotics-and-automotive/ultrasonic-object-counter/firmware/UltrasonicObjectCounter",
+          "name": "ObjectEntryExitTracker",
+          "sketch": "robotics-and-automotive/object-entry-exit-tracker/firmware/ObjectEntryExitTracker",
           "fqbn": "arduino:avr:uno",
           "libraries": []
         }
@@ -201,7 +263,10 @@
       "title": "Two-Way Traffic Signal Controller",
       "summary": "Timed 6-LED opposing intersection signal controller on ESP8266 NodeMCU with red/amber/green phase transitions.",
       "path": "core-circuits/traffic-signal-controller",
-      "hardware": ["ESP8266 NodeMCU", "6x Red/Yellow/Green LEDs"],
+      "hardware": [
+        "ESP8266 NodeMCU",
+        "6x Red/Yellow/Green LEDs"
+      ],
       "sketches": [
         {
           "name": "TrafficSignal",
@@ -211,7 +276,9 @@
         }
       ],
       "demoStatus": "ready",
-      "demos": ["assets/portfolio/traffic_control_01.webp"]
+      "demos": [
+        "assets/portfolio/traffic_control_01.webp"
+      ]
     },
     {
       "id": "lcd-telemetry-dashboard",
@@ -219,19 +286,27 @@
       "title": "16x2 LCD Telemetry Dashboard (Parallel & I2C)",
       "summary": "Dual-interface 16x2 character LCD telemetry layout (AgVENTURE motor, water level, temperature, humidity) implemented for both 4-bit parallel wiring and 2-wire I2C backpacks.",
       "path": "core-circuits/lcd-telemetry-dashboard",
-      "hardware": ["Arduino Uno", "16x2 Character LCD", "PCF8574 I2C Backpack"],
+      "hardware": [
+        "Arduino Uno",
+        "16x2 Character LCD",
+        "PCF8574 I2C Backpack"
+      ],
       "sketches": [
         {
           "name": "LcdDashboardParallel",
           "sketch": "core-circuits/lcd-telemetry-dashboard/firmware/LcdDashboardParallel",
           "fqbn": "arduino:avr:uno",
-          "libraries": ["LiquidCrystal"]
+          "libraries": [
+            "LiquidCrystal"
+          ]
         },
         {
           "name": "LcdDashboardI2c",
           "sketch": "core-circuits/lcd-telemetry-dashboard/firmware/LcdDashboardI2c",
           "fqbn": "arduino:avr:uno",
-          "libraries": ["LiquidCrystal I2C"]
+          "libraries": [
+            "LiquidCrystal I2C"
+          ]
         }
       ],
       "demoStatus": "slot-ready",
@@ -243,13 +318,18 @@
       "title": "Servo Sweep Controller",
       "summary": "Minimal Arduino Uno SG90 hobby servo position-sweep test bench on PWM pin 9.",
       "path": "core-circuits/servo-control",
-      "hardware": ["Arduino Uno", "SG90 Servo Motor"],
+      "hardware": [
+        "Arduino Uno",
+        "SG90 Servo Motor"
+      ],
       "sketches": [
         {
           "name": "ServoSweep",
           "sketch": "core-circuits/servo-control/firmware/ServoSweep",
           "fqbn": "arduino:avr:uno",
-          "libraries": ["Servo"]
+          "libraries": [
+            "Servo"
+          ]
         }
       ],
       "demoStatus": "slot-ready",
