@@ -10,7 +10,6 @@
   <meta property="og:title" content="EceProject: Python Computer Vision Projects that Send Serial Commands to an Arduino Uno">
   <meta property="og:description" content="Six small Python computer vision projects (Haar face tracking, HSV and YOLOv8 fire tracking, MediaPipe finger counting) that send serial commands to an Arduino Uno to move servos or switch LEDs.">
   <meta property="og:url" content="https://thippeswammy.github.io/EceProject/">
-  <meta property="og:image" content="https://thippeswammy.github.io/EceProject/assets/fire_tracking_frame_01.webp">
   <link rel="canonical" href="https://thippeswammy.github.io/EceProject/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -253,7 +252,7 @@
 
 <header class="top">
   <a class="brand" href="https://thippeswammy.github.io/"><img src="https://avatars.githubusercontent.com/u/73697198?v=4" alt=""><span class="t">Thippeswamy K S</span><span class="sep">/</span><span class="repo">EceProject</span></a>
-  <nav class="links" aria-label="Sections"><a href="#overview">Overview</a><a href="#media">Fire pictures</a><a href="#projects">Projects</a><a href="#flow">How it works</a><a href="#quickstart">Quick start</a><a href="#related">Related</a><a class="cta-nav" href="https://thippeswammy.github.io/">Portfolio</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#overview">Overview</a><a href="#projects">Projects</a><a href="#flow">How it works</a><a href="#quickstart">Quick start</a><a href="#related">Related</a><a class="cta-nav" href="https://thippeswammy.github.io/">Portfolio</a></nav>
 </header>
 
 <main>
@@ -266,9 +265,8 @@
       <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/EceProject"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="https://github.com/thippeswammy/EceProject/tree/master/Arduino%20Uno">Arduino Uno projects</a></div>
       <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Ultralytics YOLOv8</span><span class="tag">cvzone</span><span class="tag">pyserial</span><span class="tag">Arduino Uno</span><span class="tag">C++ (Arduino)</span></div>
     </div>
-    <div class="hero-right reveal"><figure class="hero-art"><img src="assets/fire_tracking_frame_01.webp" alt="EceProject preview" loading="eager"><div class="cap">EceProject</div></figure></div>
+    <div class="hero-right reveal"><div class="metrics"><div class="metric"><b>6</b><span>Python + Arduino Uno vision projects</span></div><div class="metric"><b>4</b><span>detectors: Haar, HSV mask, MediaPipe, YOLOv8</span></div><div class="metric"><b>3</b><span>serial command formats</span></div><div class="metric"><b>9600</b><span>baud on every serial link</span></div></div></div>
   </div>
-  <div class="hero-meta reveal"><div class="metrics"><div class="metric"><b>6</b><span>Python + Arduino Uno vision projects</span></div><div class="metric"><b>4</b><span>detectors: Haar, HSV mask, MediaPipe, YOLOv8</span></div><div class="metric"><b>3</b><span>serial command formats</span></div><div class="metric"><b>9600</b><span>baud on every serial link</span></div></div></div>
 </div>
 
 <section class="part" id="overview">
@@ -279,18 +277,9 @@
     </div>
   </div>
 </section>
-<section class="part" id="media">
-  <div class="wrap">
-    <div class="part-head reveal"><div class="part-num">02</div><div><div class="kicker">Fire tracking</div><h2>Fire test pictures in the repo</h2></div></div>
-    <div class="reveal"><p class="lead">These are the fire pictures stored in this repository next to the fire-detection scripts. They are downloaded images kept as test inputs, not recordings of the tracker running.</p>
-    <div class="fig-wrap" style="max-width:640px;"><figure class="shot"><img src="assets/fire_tracking_frame_01.webp" alt="Fire pictures used to test the image-based fire detector" loading="lazy"></figure>
-<figcaption><b>Test pictures</b> · the <code>fireImages1-8.png</code> files that <code>FireByImages.py</code> loads one by one to test the HSV detector on still images</figcaption></div>
-    </div>
-  </div>
-</section>
 <section class="part" id="projects">
   <div class="wrap">
-    <div class="part-head reveal"><div class="part-num">03</div><div><div class="kicker">Arduino Uno projects</div><h2>Six vision-to-hardware builds</h2></div></div>
+    <div class="part-head reveal"><div class="part-num">02</div><div><div class="kicker">Arduino Uno projects</div><h2>Six vision-to-hardware builds</h2></div></div>
     <div class="reveal">
     <div class="grid3">
 <div class="card"><span class="pill">Haar cascade · servos</span><h3 style="margin-top: 10px;">SingleFaceTracking</h3><p>Finds faces with a Haar cascade and formats the face centre as an <code>XnnnYnnn</code> string. The Arduino sketch moves two servos on pins 9 and 10 in 1° steps toward a ±30 px box at the centre of a 640 × 480 frame, and sweeps the pan servo back and forth when no data arrives.</p><p class="small"><a href="https://github.com/thippeswammy/EceProject/tree/master/Arduino%20Uno/SingleFaceTracking">Arduino Uno/SingleFaceTracking/</a></p></div>
@@ -305,7 +294,7 @@
 </section>
 <section class="part" id="flow">
   <div class="wrap">
-    <div class="part-head reveal"><div class="part-num">04</div><div><div class="kicker">How it works</div><h2>Camera to serial to Arduino</h2></div></div>
+    <div class="part-head reveal"><div class="part-num">03</div><div><div class="kicker">How it works</div><h2>Camera to serial to Arduino</h2></div></div>
     <div class="reveal"><p class="lead">All six projects follow the same loop. Only the detector and the command format change.</p>
     <div class="steps">
   <div class="step"><b>Capture</b><span>OpenCV reads a webcam (or a phone camera, image or video for the fire scripts).</span></div>
@@ -330,7 +319,7 @@
 </section>
 <section class="part" id="quickstart">
   <div class="wrap">
-    <div class="part-head reveal"><div class="part-num">05</div><div><div class="kicker">Run it</div><h2>Quick start</h2></div></div>
+    <div class="part-head reveal"><div class="part-num">04</div><div><div class="kicker">Run it</div><h2>Quick start</h2></div></div>
     <div class="reveal"><p class="lead">Clone the <a href="https://github.com/thippeswammy/EceProject">repository</a>. There is no single requirements file; each project imports OpenCV and <code>pyserial</code>, plus the detector library it uses.</p>
     <div class="grid3">
   <div>
@@ -374,7 +363,7 @@ python FireDetectionByColor.ino.py</code></pre>
 </section>
 <section class="part" id="related">
   <div class="wrap">
-    <div class="part-head reveal"><div class="part-num">06</div><div><div class="kicker">Related</div><h2>Related repositories &amp; pages</h2></div></div>
+    <div class="part-head reveal"><div class="part-num">05</div><div><div class="kicker">Related</div><h2>Related repositories &amp; pages</h2></div></div>
     <div class="card links-list reveal"><a href="https://github.com/thippeswammy/Arduino">Arduino (Arduino sketches and builds)<span>GitHub →</span></a><a href="https://thippeswammy.github.io/">Portfolio<span>thippeswammy.github.io →</span></a></div>
   </div>
 </section>
